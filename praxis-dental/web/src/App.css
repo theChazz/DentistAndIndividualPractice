@@ -1,0 +1,561 @@
+/* Praxis Dental — console styling (minimal, clean). */
+
+:root {
+  --px-bg: #fbf8f4; /* sand-50 — warm cream app background */
+  --px-surface: #ffffff;
+  --px-border: #ebe3d8; /* sand-200 */
+  --px-text: #332e28; /* sand-800 */
+  --px-muted: #6e665a; /* sand-600 */
+  --px-primary: #2f8170; /* sage green — primary */
+  --px-primary-d: #25685a;
+  --px-danger: #c5384a;
+  --px-warn-bg: #fcf2e0;
+  --px-warn-fg: #966012;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--px-bg);
+  color: var(--px-text);
+  font: 15px/1.45 'Hanken Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Override the scaffold's centered fixed-width root. */
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  border: none;
+  min-height: 100svh;
+  display: block;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 0;
+  color: var(--px-text);
+}
+h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+  color: var(--px-text);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.muted {
+  color: var(--px-muted);
+}
+.center {
+  text-align: center;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* (Shell / topbar / nav / language / offline banner now live in the
+   Tailwind-based AppShell, Sidebar and Topbar components.) */
+
+/* Inner pages render inside the new shell's scroll area. Give them the same
+   max width / padding rhythm as the dashboard. */
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  animation: praxis-fade-up 0.35s ease both;
+}
+@media (min-width: 768px) {
+  .page {
+    padding: 32px;
+  }
+}
+
+/* ---- Buttons ---- */
+.btn-primary {
+  background: var(--px-primary);
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: var(--px-primary-d);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--px-primary);
+  padding: 4px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* ---- Page ---- */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.head-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pill.warn {
+  background: var(--px-warn-bg);
+  color: var(--px-warn-fg);
+}
+.pill.tier-T1 {
+  background: #fdecea;
+  color: #a23b32;
+}
+.pill.tier-T2 {
+  background: #fff4e0;
+  color: #8a5a00;
+}
+.pill.tier-T3 {
+  background: #e3f4ea;
+  color: #1d7a47;
+}
+
+/* ---- Cards / tables ---- */
+.card {
+  background: var(--px-surface);
+  border: 1px solid var(--px-border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--px-surface);
+  border: 1px solid var(--px-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--px-border);
+  font-size: 14px;
+}
+.data-table th {
+  background: #fafbfc;
+  color: var(--px-muted);
+  font-weight: 600;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.search {
+  width: 100%;
+  max-width: 360px;
+  padding: 9px 12px;
+  border: 1px solid var(--px-border);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font: inherit;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 6px 12px;
+  margin: 0;
+}
+.kv dt {
+  color: var(--px-muted);
+  font-size: 13px;
+}
+.kv dd {
+  margin: 0;
+  font-size: 14px;
+}
+.alerts {
+  margin-top: 12px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.detail-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 760px) {
+  .detail-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Quote panel ---- */
+.quote-panel .quote-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.quote-panel .total-row td {
+  font-weight: 600;
+}
+.estimate {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px dashed var(--px-border);
+  border-radius: 8px;
+  background: #fafbfc;
+}
+.estimate-label {
+  font-size: 13px;
+  color: var(--px-muted);
+}
+.estimate-amount {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--px-primary);
+}
+.estimate-note {
+  font-size: 13px;
+  color: var(--px-muted);
+  margin-top: 6px;
+}
+.estimate-note.strong {
+  color: var(--px-text);
+  font-weight: 500;
+}
+
+/* (Login is now a Tailwind-based split-screen in pages/Login.tsx.) */
+
+.modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--px-muted);
+}
+.modal input,
+.modal select {
+  padding: 9px 12px;
+  border: 1px solid var(--px-border);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--px-text);
+}
+.form-error {
+  background: #fdecea;
+  color: #a23b32;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* ---- Diary ---- */
+.legend {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.chip {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--px-border);
+}
+.chip.hold {
+  background: #fff4e0;
+  color: #8a5a00;
+  border-color: #f0d9a8;
+}
+.chip.confirmed {
+  background: #e3f4ea;
+  color: #1d7a47;
+}
+.chip.no_show {
+  background: #fdecea;
+  color: #a23b32;
+}
+.provider-block {
+  margin-bottom: 24px;
+}
+.provider-name {
+  margin-bottom: 8px;
+}
+.discipline {
+  font-weight: 400;
+  color: var(--px-muted);
+  font-size: 13px;
+}
+.diary-grid {
+  border: 1px solid var(--px-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--px-surface);
+}
+.grid-head,
+.grid-row {
+  display: grid;
+  grid-template-columns: 70px repeat(3, 1fr);
+}
+.grid-head {
+  background: #fafbfc;
+}
+.cell {
+  border-right: 1px solid var(--px-border);
+  border-bottom: 1px solid var(--px-border);
+  padding: 6px 8px;
+  min-height: 38px;
+  font-size: 13px;
+}
+.cell:last-child {
+  border-right: none;
+}
+.chair-head,
+.time-col {
+  font-weight: 600;
+  color: var(--px-muted);
+}
+.slot.empty {
+  background: #fff;
+}
+.slot.appt {
+  border-left: 3px solid var(--px-primary);
+}
+.slot.status-hold {
+  background: #fff8ec;
+  border-left-color: #d99a1c;
+}
+.slot.status-no_show {
+  background: #fdecea;
+  border-left-color: var(--px-danger);
+}
+.slot.status-confirmed {
+  background: #eef8f1;
+  border-left-color: #1d7a47;
+}
+.appt-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.appt-status {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--px-muted);
+}
+.appt-status.status-hold {
+  color: #8a5a00;
+}
+.appt-status.status-no_show {
+  color: var(--px-danger);
+}
+.appt-type,
+.appt-time {
+  color: var(--px-muted);
+  font-size: 12px;
+}
+.appt-actions {
+  margin-top: 4px;
+  display: flex;
+  gap: 6px;
+}
+.mini {
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid var(--px-border);
+  border-radius: 4px;
+  background: #fff;
+}
+.mini.danger {
+  color: var(--px-danger);
+  border-color: #e6b8b2;
+}
+
+/* ---- Modal ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.modal {
+  width: 360px;
+  background: var(--px-surface);
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal .checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--px-text);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---- Honest demo / status pills ---- */
+.pill.demo {
+  background: #fdecea;
+  color: #a23b32;
+  border: 1px solid #f0c4bf;
+}
+
+/* ---- Diary additions ---- */
+.date-input {
+  padding: 7px 10px;
+  border: 1px solid var(--px-border);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--px-surface);
+  color: var(--px-text);
+}
+.empty-day {
+  padding: 24px 0;
+}
+.chip.arrived::before,
+.chip.confirmed::before {
+  /* reuse existing chip styling; status-specific tints handled below */
+}
+.appt.status-arrived,
+.appt-status.status-arrived {
+  /* arrived = calm green like confirmed */
+}
+
+/* ---- Quote controls ---- */
+.quote-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.quote-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--px-muted);
+}
+.quote-controls input {
+  padding: 8px 10px;
+  border: 1px solid var(--px-border);
+  border-radius: 8px;
+  font: inherit;
+  min-width: 220px;
+}
+
+/* ---- Billing panel ---- */
+.billing-panel {
+  margin-top: 18px;
+}
+.billing-lines input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--px-border);
+  border-radius: 6px;
+  font: inherit;
+}
+.billing-lines .code-input {
+  width: 90px;
+}
+.billing-lines .amount-input {
+  width: 110px;
+  text-align: right;
+}
+.invoice-result .kv,
+.payment-result .kv {
+  margin-bottom: 12px;
+}
+.take-payment label,
+.payment-result label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--px-muted);
+  max-width: 260px;
+  margin-bottom: 12px;
+}
+.take-payment select {
+  padding: 8px 10px;
+  border: 1px solid var(--px-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+/* ---- Setup ---- */
+.setup-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.setup-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  border-top: 1px solid var(--px-border);
+}
+.setup-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--px-border);
+  font-size: 14px;
+}
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.setup-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--px-muted);
+}
+.setup-form input,
+.setup-form select {
+  padding: 8px 10px;
+  border: 1px solid var(--px-border);
+  border-radius: 8px;
+  font: inherit;
+}

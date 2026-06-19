@@ -1,0 +1,29 @@
+# ---- .NET ----
+bin/
+obj/
+*.user
+.vs/
+
+# ---- SQLite runtime DBs ----
+*.db
+*.db-shm
+*.db-wal
+
+# ---- Node / web ----
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# ---- env / secrets ----
+.env
+.env.local
+*.local
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+
+# ---- Claude session/runtime (keep agent defs + settings) ----
+.claude/projects/

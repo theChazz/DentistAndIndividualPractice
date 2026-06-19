@@ -1,0 +1,22 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="Logo lockups" subtitle="Primary horizontal lockup, light & dark" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px; }
+  .tile { border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; height: 150px; border: 1px solid var(--border-subtle); }
+  .light { background: var(--sand-50); }
+  .dark  { background: var(--sand-900); }
+  img { height: 56px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tile light"><img src="../assets/logo-wordmark.svg" alt="SoloCare" /></div>
+    <div class="tile dark"><img src="../assets/logo-wordmark-inverse.svg" alt="SoloCare" /></div>
+  </div>
+</body>
+</html>

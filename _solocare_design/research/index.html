@@ -1,0 +1,519 @@
+<!-- @dsCard group="Research" viewport="900x540" name="SA research & screen-plan" subtitle="Research, screen plans, journeys, review rounds" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SoloCare — SA Research & Screen Design Plan</title>
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { background: var(--surface-app); color: var(--text-body); margin: 0; }
+  .layout { display: grid; grid-template-columns: 264px 1fr; gap: 0; max-width: 1320px; margin: 0 auto; }
+  .toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 28px 18px; border-right: 1px solid var(--border-subtle); background: var(--surface-card); }
+  .toc-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .toc-brand img { height: 30px; }
+  .toc a { display: block; padding: 6px 10px; border-radius: var(--radius-sm); font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
+  .toc a:hover { background: var(--surface-hover); text-decoration: none; color: var(--text-strong); }
+  .toc .grp { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-subtle); margin: 16px 10px 6px; }
+  .main { padding: 56px 64px 120px; max-width: 920px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--brand); }
+  h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; margin: 10px 0 16px; }
+  h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 56px 0 6px; padding-top: 20px; border-top: 1px solid var(--border-subtle); }
+  section:first-of-type h2 { border-top: none; }
+  h3 { font-size: 19px; font-weight: 700; margin: 30px 0 8px; color: var(--text-strong); }
+  h4 { font-size: 15px; font-weight: 700; margin: 18px 0 6px; color: var(--clay-700); }
+  p { font-size: 15px; line-height: 1.6; margin: 0 0 12px; max-width: 70ch; }
+  .lead { font-size: 18px; line-height: 1.55; color: var(--text-muted); max-width: 64ch; margin-bottom: 8px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { font-size: 14.5px; line-height: 1.55; margin-bottom: 5px; }
+  strong { color: var(--text-strong); font-weight: 700; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px; border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 700; }
+  .pain { background: var(--red-50); color: var(--red-700); }
+  .fix { background: var(--success-soft); color: var(--success-text); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+  .callout { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+  .callout.warm { background: var(--clay-50); border-color: var(--clay-100); }
+  .callout.sage { background: var(--sage-50); border-color: var(--sage-100); }
+  .screen { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px 22px; margin: 14px 0; box-shadow: var(--shadow-sm); }
+  .screen .sname { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--text-strong); margin-bottom: 2px; }
+  .screen .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 700; background: var(--sand-100); color: var(--sand-700); }
+  .tag.cust { background: var(--blue-50); color: var(--blue-700); }
+  .tag.admin { background: var(--clay-50); color: var(--clay-700); }
+  .tag.prac { background: var(--sage-50); color: var(--sage-700); }
+  .spec { display: grid; grid-template-columns: 132px 1fr; gap: 4px 14px; font-size: 13.5px; }
+  .spec dt { font-weight: 700; color: var(--text-muted); }
+  .spec dd { margin: 0; color: var(--text-body); }
+  .sa { background: var(--amber-50); border-radius: var(--radius-sm); padding: 8px 11px; font-size: 13px; color: var(--amber-700); margin-top: 10px; }
+  .sa b { color: var(--amber-700); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 12px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-subtle); }
+  .note { font-size: 12.5px; color: var(--text-subtle); }
+  .role { display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); background: var(--sand-100); font-size: 12px; font-weight: 600; margin: 0 4px 4px 0; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-brand"><img src="../assets/logo-wordmark.svg" alt="SoloCare" /></div>
+    <a href="#intro">Overview</a>
+    <div class="grp">Research</div>
+    <a href="#ctx">SA operating context</a>
+    <a href="#res-dentist">1 · Dentist research summary</a>
+    <a href="#res-prac">2 · Practitioner research summary</a>
+    <div class="grp">Screen plans</div>
+    <a href="#plan-dentist">3 · Dentist system plan</a>
+    <a href="#plan-prac">4 · Practitioner system plan</a>
+    <div class="grp">Journeys</div>
+    <a href="#journey-cust">5 · Customer journey</a>
+    <a href="#journey-biz">6 · Business journey</a>
+    <div class="grp">Review & revisions</div>
+    <a href="#review1">7 · Review: pain points</a>
+    <a href="#review2">8 · Review: journeys</a>
+    <a href="#revised">9 · Revised designs</a>
+    <a href="#summary">10 · Final summary</a>
+  </nav>
+  <main class="main">
+    <section id="intro">
+      <div class="eyebrow">SoloCare Design System · Research dossier</div>
+      <h1>Screen design for two South African care systems</h1>
+      <p class="lead">This document captures the research and screen-design plan behind SoloCare — a <strong>Dentist Practice Management System</strong> and an <strong>Individual Practitioner Outlet Management System</strong> built for how care actually runs in South Africa: walk-ins and bookings side by side, WhatsApp as the default channel, a cash / card / EFT / medical-aid payment mix, POPIA consent, and load-shedding as a daily fact of life.</p>
+      <div class="callout warm" style="margin-top:18px">
+        <p style="margin:0"><strong>Scope.</strong> This is a screen-design and UX plan — layouts, flows, navigation, components, states. It is deliberately <em>not</em> a PRD: no backend architecture, no data models, no implementation detail. Every screen below is written to a fixed spec format so it can be handed straight to design and build.</p>
+      </div>
+      <p class="note" style="margin-top:14px">Two research/design agents (one per system) and two review agents (pain-point coverage; journey integrity) informed this dossier; their findings and the resulting revisions are recorded in sections 7–9.</p>
+    </section>
+
+    <section id="ctx">
+      <h2>South African operating context</h2>
+      <p>Both systems share the same ground truth. The research below applies across dentistry and individual practitioner outlets (physios, optometrists, GPs, hair &amp; beauty, wellness, allied health) operating as owner-run practices.</p>
+      <div class="grid2">
+        <div class="callout">
+          <h4>How care runs here</h4>
+          <ul>
+            <li><strong>Mixed walk-in + appointment.</strong> Even "by appointment" practices absorb walk-ins all day; the diary is a living queue, not a fixed grid.</li>
+            <li><strong>Owner is operator.</strong> The dentist / practitioner often <em>is</em> the business — front desk, clinician and owner overlap heavily in solo and small practices.</li>
+            <li><strong>Reception is the engine.</strong> One or two admin staff run booking, check-in, payment and follow-up, usually on a desktop at the front desk.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h4>What patients/customers expect</h4>
+          <ul>
+            <li><strong>WhatsApp first.</strong> People book, confirm, reschedule and ask questions on WhatsApp — not email, rarely a phone call, almost never an app store download.</li>
+            <li><strong>Price clarity up front.</strong> "What will it cost, and does my medical aid cover it?" is the first question. Surprise bills destroy trust.</li>
+            <li><strong>Data-light mobile.</strong> Prepaid data is expensive; screens must be fast and light, work on mid-range Android, and degrade on weak signal.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Cross-cutting realities every screen must respect</h3>
+      <table>
+        <tr><th>Reality</th><th>What it forces into the UI</th></tr>
+        <tr><td><strong>WhatsApp is the channel</strong></td><td>Every confirmation, reminder, invoice and follow-up has a one-tap "Send on WhatsApp" path. Message templates, delivery/read ticks, and reply threads live inside the product.</td></tr>
+        <tr><td><strong>Payment mix</strong></td><td>Medical aid, cash, card, EFT and SnapScan are all first-class. Split payments and "pay later / account" are normal. Medical-aid claim status is visible per invoice.</td></tr>
+        <tr><td><strong>POPIA</strong></td><td>Explicit consent capture at intake, visible data-use copy, role-based access, audit of who viewed a record, and easy export/delete of a person's data.</td></tr>
+        <tr><td><strong>Load-shedding</strong></td><td>Schedule-aware banners, an offline mode that still books and takes cash, queued WhatsApp/sync that flushes on reconnect, and a "card machine may be down" fallback to cash/EFT.</td></tr>
+        <tr><td><strong>Low connectivity</strong></td><td>Optimistic UI, generous touch targets (44px+), few round-trips, and clear sync state ("Saved on this device · will sync").</td></tr>
+        <tr><td><strong>Trust &amp; warmth</strong></td><td>Plain language, friendly tone, no clinical coldness — many patients are anxious or price-sensitive.</td></tr>
+      </table>
+      <p class="note">Comparable systems studied for screen-flow patterns (not copied): local — Vula Mobile, RecoMed, GoodX, Healthbridge, Snapplify-style booking; international — Dentrix, Dentally, Fresha, Cliniko, Jane App. The gap they leave: none treat <strong>walk-in + WhatsApp + load-shedding + the SA payment mix</strong> as the centre of the design. SoloCare does.</p>
+    </section>
+
+    <section id="res-dentist">
+      <h2>1 · Research summary — Dentist Practice Management</h2>
+      <p>A dental practice is appointment-led but interruption-heavy: emergencies and walk-in pain cases push into a booked day. The chair is the bottleneck and the most expensive resource, so the system's job is to keep chairs full, turn patients over smoothly, and get paid correctly across the medical-aid/cash split.</p>
+      <div class="grid2">
+        <div class="callout">
+          <h4><span class="pill pain">Customer pain</span></h4>
+          <ul>
+            <li>Long waits with no visibility; double-booking and being bumped for emergencies.</li>
+            <li>Bill shock — unclear what medical aid covers vs. what they pay cash, and surprise co-payments.</li>
+            <li>Forgetting appointments; no easy reschedule without phoning during work hours.</li>
+            <li>Repeating medical history and ID details on every visit.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h4><span class="pill pain">Practice pain</span></h4>
+          <ul>
+            <li>No-shows and last-minute cancellations leaving chairs idle.</li>
+            <li>Medical-aid claims rejected/short-paid; slow reconciliation; cash leakage.</li>
+            <li>Reception drowning in WhatsApp and phone calls, manually retyping into a diary.</li>
+            <li>Recalls (6-month check-ups) not happening — lost recurring revenue.</li>
+            <li>Load-shedding stalls the card machine and the practice management software.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Booking &amp; walk-in expectations</h4>
+      <p>Patients expect to request a slot on WhatsApp and get a same-day human confirmation. Walk-in pain cases expect to be seen or triaged today. The diary must show booked + walk-in + emergency in one timeline, with a visible queue and "next available" surfacing.</p>
+      <h4>Design opportunities</h4>
+      <ul>
+        <li><strong>One diary, three streams</strong> — booked, walk-in, emergency — with drag-to-reschedule and an always-visible "today's queue".</li>
+        <li><strong>Money clarity built into booking</strong> — show estimated cost and medical-aid coverage before the visit, not after.</li>
+        <li><strong>Automated recalls &amp; reminders over WhatsApp</strong> with one-tap confirm/reschedule.</li>
+        <li><strong>Claim-aware invoicing</strong> — submit, track and reconcile medical-aid claims with cash/card top-ups in the same screen.</li>
+      </ul>
+    </section>
+
+    <section id="res-prac">
+      <h2>2 · Research summary — Individual Practitioner Outlet</h2>
+      <p>An "outlet" is a single owner-operator service business — a physio room, optometry kiosk, wellness studio, mobile nurse, barber/beauty chair, allied-health practice. It is more walk-in-led than a dental practice, the owner usually serves customers <em>and</em> runs the books, and there may be no dedicated reception at all. The phone in the owner's hand is the whole back office.</p>
+      <div class="grid2">
+        <div class="callout">
+          <h4><span class="pill pain">Customer pain</span></h4>
+          <ul>
+            <li>Don't know if the outlet is open, who's available, or how long the wait is.</li>
+            <li>Booking means phoning during a busy day; no self-service.</li>
+            <li>Paying is awkward — cash only sometimes, no clear receipt, no record of past visits.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h4><span class="pill pain">Owner pain</span></h4>
+          <ul>
+            <li>Juggling service delivery with admin — booking on WhatsApp while with a customer.</li>
+            <li>No-shows; idle gaps; no view of which services/times actually make money.</li>
+            <li>Informal record-keeping — a notebook of customers, payments in a tin.</li>
+            <li>Hard to send professional reminders, receipts or rebooking nudges.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Walk-in vs appointment</h4>
+      <p>The default is walk-in. The system must let the owner run a live <strong>queue</strong> from their phone (add walk-in, mark serving, mark done), while still accepting WhatsApp/online bookings that drop into the same queue. Mobile-first for the owner is non-negotiable — they are rarely at a desk.</p>
+      <h4>Design opportunities</h4>
+      <ul>
+        <li><strong>Phone-as-back-office</strong> — a one-thumb queue + day view the owner runs between customers.</li>
+        <li><strong>Public booking page + WhatsApp</strong> — a shareable link (in WhatsApp status / bio) that books straight into the queue.</li>
+        <li><strong>Tap-to-charge &amp; instant receipt</strong> — cash/card/EFT/SnapScan with a WhatsApp receipt, no paperwork.</li>
+        <li><strong>Lightweight customer cards</strong> — replace the notebook; visit history, notes, and rebook in two taps.</li>
+      </ul>
+    </section>
+
+    <section id="plan-dentist">
+      <h2>3 · Dentist Practice Management — screen plan</h2>
+      <h3>App structure &amp; navigation</h3>
+      <p>Desktop-first web app for the front desk and clinician, with a companion mobile view for the dentist. Primary navigation is a left sidebar; global search and the load-shedding/offline status live in the top bar.</p>
+      <p><strong>Sidebar:</strong> Dashboard · Appointments · Patients · Queue · Payments &amp; Claims · Messages (WhatsApp) · Reports · Settings.</p>
+      <h3>User roles</h3>
+      <p>
+        <span class="role">Owner / Principal dentist</span>
+        <span class="role">Associate dentist / Hygienist</span>
+        <span class="role">Receptionist / Admin</span>
+        <span class="role">Practice manager</span>
+        <span class="role">Patient (customer-facing booking)</span>
+      </p>
+      <p class="note">POPIA: access is role-scoped. Reception sees scheduling &amp; billing; clinicians see clinical notes; owners see everything incl. reports; patients see only their own data.</p>
+
+      <h3>Screen list</h3>
+      <p class="note">Customer-facing <span class="tag cust">C</span> · Admin/reception <span class="tag admin">A</span> · Practitioner <span class="tag prac">P</span></p>
+
+      <div class="screen">
+        <div class="sname">Practice Dashboard <span class="tag admin">A</span> <span class="tag prac">P</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Reception, practice manager, owner</dd>
+          <dt>Purpose</dt><dd>At-a-glance view of the day: who's coming, who's waiting, money in, what needs attention.</dd>
+          <dt>Main sections</dt><dd>Today's KPIs (appointments, walk-ins, revenue, outstanding claims) · Live queue strip · Next appointments · Alerts (load-shedding, overdue invoices, failed claims) · WhatsApp inbox preview</dd>
+          <dt>Fields</dt><dd>None (read-only); date selector, practitioner filter</dd>
+          <dt>Primary actions</dt><dd>Add appointment · Check in walk-in · Open queue</dd>
+          <dt>Secondary actions</dt><dd>Jump to a patient · Reply to a message · Dismiss alert</dd>
+          <dt>Navigates from</dt><dd>Login</dd>
+          <dt>Navigates to</dt><dd>Appointments · Patient record · Payments · Messages</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> a load-shedding banner shows the area schedule and switches the UI to offline-ready mode; KPI for "outstanding medical-aid claims" is front and centre.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Appointments / Diary <span class="tag admin">A</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Reception, practice manager</dd>
+          <dt>Purpose</dt><dd>Run the day — book, move, and triage across booked, walk-in and emergency streams per chair/practitioner.</dd>
+          <dt>Main sections</dt><dd>Day/week timeline by practitioner column · Time grid with appointment blocks · Walk-in &amp; emergency lane · Side panel for the selected slot</dd>
+          <dt>Fields</dt><dd>Patient (search/new), service/treatment, practitioner, chair, time, duration, notes, payment expectation (medical aid / cash)</dd>
+          <dt>Primary actions</dt><dd>New appointment · Drag to reschedule · Check in · Start visit</dd>
+          <dt>Secondary actions</dt><dd>Send WhatsApp reminder · Mark no-show · Find next available</dd>
+          <dt>Navigates from</dt><dd>Dashboard, Queue</dd>
+          <dt>Navigates to</dt><dd>Patient record · Booking form · Visit (clinician)</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> emergencies bump the grid visibly; reschedules auto-offer a WhatsApp message; offline-created bookings show a "will sync" badge.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Patient Record <span class="tag admin">A</span> <span class="tag prac">P</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Reception (billing/contact), clinician (clinical tab)</dd>
+          <dt>Purpose</dt><dd>Single view of a patient: contact, medical aid, history, clinical notes, balance, documents.</dd>
+          <dt>Main sections</dt><dd>Header (name, photo, contact, medical-aid badge, balance) · Tabs: Overview · Appointments · Clinical · Payments · Documents · Consent</dd>
+          <dt>Fields</dt><dd>Name, ID/passport, DOB, cell, email, address, medical-aid scheme/number/plan, allergies, next of kin, POPIA consent</dd>
+          <dt>Primary actions</dt><dd>Book appointment · Take payment · Message on WhatsApp</dd>
+          <dt>Secondary actions</dt><dd>Edit details · Add clinical note · Upload doc · Export/delete data (POPIA)</dd>
+          <dt>Navigates from</dt><dd>Search, Diary, Queue, Dashboard</dd>
+          <dt>Navigates to</dt><dd>Booking · Invoice · Clinical visit · Messages</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> consent tab logs POPIA consent date &amp; scope; medical-aid badge shows scheme + claim-readiness; data export/delete is one click.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Clinical Visit (chair-side) <span class="tag prac">P</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Dentist, hygienist</dd>
+          <dt>Purpose</dt><dd>Capture the treatment during/after the visit with minimal typing; produce the billable items.</dd>
+          <dt>Main sections</dt><dd>Patient summary · Tooth chart / service picker · Procedure codes &amp; notes · Treatment plan · Prescribe / next recall</dd>
+          <dt>Fields</dt><dd>Procedure codes, tooth numbers, notes, next recall interval, prescription</dd>
+          <dt>Primary actions</dt><dd>Add procedure · Complete visit → invoice · Schedule recall</dd>
+          <dt>Secondary actions</dt><dd>Save draft · Add photo/x-ray · Send treatment plan on WhatsApp</dd>
+          <dt>Navigates from</dt><dd>Diary "Start visit", Queue</dd>
+          <dt>Navigates to</dt><dd>Invoice / Payment · Patient record</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> tablet-friendly, large targets, works offline; treatment plan can be sent as a WhatsApp quote so patients can decide on cost.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Payment &amp; Claim / Invoice <span class="tag admin">A</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Reception, practice manager</dd>
+          <dt>Purpose</dt><dd>Bill the visit, split between medical aid and patient, take payment, submit/track the claim.</dd>
+          <dt>Main sections</dt><dd>Line items · Medical-aid split &amp; claim status · Patient portion · Payment methods · Receipt &amp; document actions</dd>
+          <dt>Fields</dt><dd>Items/codes, amounts, medical-aid scheme, claim ref, payment method(s), amount tendered, reference</dd>
+          <dt>Primary actions</dt><dd>Submit claim · Take payment (cash/card/EFT/SnapScan) · Issue receipt</dd>
+          <dt>Secondary actions</dt><dd>Split payment · Put on account · Send invoice/receipt on WhatsApp · Print</dd>
+          <dt>Navigates from</dt><dd>Clinical visit, Patient record, Queue</dd>
+          <dt>Navigates to</dt><dd>Patient record · Payments list · Dashboard</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> claim status (submitted / paid / short-paid / rejected) is explicit; if load-shedding downs the card machine, the UI nudges cash/EFT and queues the digital receipt.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Messages — WhatsApp inbox <span class="tag admin">A</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Reception</dd>
+          <dt>Purpose</dt><dd>Handle booking, confirmation, reschedule and recall conversations in one threaded inbox.</dd>
+          <dt>Main sections</dt><dd>Conversation list (filters: unread, booking, reminders) · Thread view · Quick-reply templates · Patient context panel</dd>
+          <dt>Fields</dt><dd>Message text, template picker, attachment, link-to-patient</dd>
+          <dt>Primary actions</dt><dd>Send reply · Insert template · Book from chat · Confirm appointment</dd>
+          <dt>Secondary actions</dt><dd>Assign to colleague · Mark resolved · Open patient record</dd>
+          <dt>Navigates from</dt><dd>Dashboard, Patient record</dd>
+          <dt>Navigates to</dt><dd>Booking form · Patient record</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> templates in plain SA English; delivery/read ticks; outgoing messages queue and flush when connectivity returns.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Reports &amp; Analytics <span class="tag admin">A</span> <span class="tag prac">P</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Owner, practice manager</dd>
+          <dt>Purpose</dt><dd>Understand revenue, utilisation, no-shows, claims and recalls.</dd>
+          <dt>Main sections</dt><dd>Revenue (by method, by practitioner) · Chair utilisation · No-show rate · Claims outstanding/aging · Recall conversion</dd>
+          <dt>Fields</dt><dd>Date range, practitioner, service filters</dd>
+          <dt>Primary actions</dt><dd>Change range · Export (CSV/PDF)</dd>
+          <dt>Secondary actions</dt><dd>Drill into a metric · Schedule emailed report</dd>
+          <dt>Navigates from</dt><dd>Dashboard, Sidebar</dd>
+          <dt>Navigates to</dt><dd>Patient / invoice drill-downs</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> revenue split by cash vs medical aid; aged-claims report tuned to scheme payment cycles.</div>
+      </div>
+
+      <p><strong>Also specified (same format in build files):</strong> Login &amp; role select · Global search · Settings (practice profile, practitioners, services &amp; prices, WhatsApp templates, payment methods, load-shedding schedule, POPIA &amp; data) · Patient list · Queue (shared with practitioner) · Notifications centre.</p>
+    </section>
+
+    <section id="plan-prac">
+      <h2>4 · Individual Practitioner Outlet — screen plan</h2>
+      <h3>App structure &amp; navigation</h3>
+      <p>Two surfaces from one system: an <strong>owner app (mobile-first)</strong> with a bottom tab bar, and a <strong>customer booking page (mobile web, no download)</strong> shared via a link. A tablet/desktop view of the owner app exists for when the owner is at a counter.</p>
+      <p><strong>Owner bottom tabs:</strong> Today (queue) · Bookings · Customers · Money · More (Messages, Reports, Settings).</p>
+      <p><strong>Customer page:</strong> Outlet profile → Pick service → Pick time / join queue → Details &amp; consent → Confirm → Status.</p>
+      <h3>User roles</h3>
+      <p>
+        <span class="role">Owner / Practitioner</span>
+        <span class="role">Assistant (optional)</span>
+        <span class="role">Customer</span>
+      </p>
+
+      <h3>Screen list</h3>
+      <div class="screen">
+        <div class="sname">Today / Live Queue <span class="tag prac">P</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Owner / practitioner (phone)</dd>
+          <dt>Purpose</dt><dd>Run the day from one thumb: who's here, who's next, who's done.</dd>
+          <dt>Main sections</dt><dd>Open/closed &amp; "accepting walk-ins" toggle · Now serving · Waiting list · Upcoming bookings · Day total</dd>
+          <dt>Fields</dt><dd>Add walk-in (name, service, est. time), notes</dd>
+          <dt>Primary actions</dt><dd>Add walk-in · Start next · Mark done → charge</dd>
+          <dt>Secondary actions</dt><dd>Message customer · Reorder queue · Mark no-show</dd>
+          <dt>Navigates from</dt><dd>Login</dd>
+          <dt>Navigates to</dt><dd>Charge / receipt · Customer card · Messages</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> works offline; the "accepting walk-ins" toggle updates the public page; large 44px+ targets for one-handed use.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Charge &amp; Receipt <span class="tag prac">P</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Owner</dd>
+          <dt>Purpose</dt><dd>Take payment in any method and send an instant receipt — no paperwork.</dd>
+          <dt>Main sections</dt><dd>Service &amp; amount · Payment method picker (cash/card/EFT/SnapScan) · Tendered &amp; change (cash) · Receipt delivery</dd>
+          <dt>Fields</dt><dd>Amount, method, tendered, customer (optional), note</dd>
+          <dt>Primary actions</dt><dd>Take payment · Send receipt on WhatsApp</dd>
+          <dt>Secondary actions</dt><dd>Split payment · Add to customer account · Print</dd>
+          <dt>Navigates from</dt><dd>Queue "mark done", Customer card</dd>
+          <dt>Navigates to</dt><dd>Queue · Customer card</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> cash change calculator; card-down fallback to cash/EFT during load-shedding; receipt is a WhatsApp message, not a printout.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Customer Booking Page <span class="tag cust">C</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Customer (mobile web, no app)</dd>
+          <dt>Purpose</dt><dd>Self-serve booking or join-the-queue from a shared link.</dd>
+          <dt>Main sections</dt><dd>Outlet header (name, services, hours, open status, wait estimate) · Service list with prices · Time picker / "join queue now" · Details + POPIA consent · Confirmation</dd>
+          <dt>Fields</dt><dd>Name, cell, service, time or walk-in, note, consent checkbox</dd>
+          <dt>Primary actions</dt><dd>Book slot · Join queue now · Confirm on WhatsApp</dd>
+          <dt>Secondary actions</dt><dd>Call · Get directions · See prices</dd>
+          <dt>Navigates from</dt><dd>WhatsApp link / status / bio</dd>
+          <dt>Navigates to</dt><dd>Booking status screen</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> data-light page; prices shown up front; confirmation handed off to WhatsApp so the customer keeps the thread.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Booking Status <span class="tag cust">C</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Customer</dd>
+          <dt>Purpose</dt><dd>Show where they stand: confirmed time or live queue position.</dd>
+          <dt>Main sections</dt><dd>Status (confirmed / position #n / est. wait) · Outlet &amp; service summary · Actions</dd>
+          <dt>Fields</dt><dd>None</dd>
+          <dt>Primary actions</dt><dd>Add to calendar · Message outlet · Reschedule/cancel</dd>
+          <dt>Secondary actions</dt><dd>Directions · Call</dd>
+          <dt>Navigates from</dt><dd>Booking page confirm</dd>
+          <dt>Navigates to</dt><dd>WhatsApp thread</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> live queue position so customers can arrive just in time instead of waiting in a room.</div>
+      </div>
+
+      <div class="screen">
+        <div class="sname">Customers (cards) <span class="tag prac">P</span></div>
+        <dl class="spec">
+          <dt>User type</dt><dd>Owner</dd>
+          <dt>Purpose</dt><dd>Replace the notebook — find a customer, see history, rebook.</dd>
+          <dt>Main sections</dt><dd>Search/list · Customer card (contact, visits, spend, notes, balance, consent)</dd>
+          <dt>Fields</dt><dd>Name, cell, notes, tags, consent</dd>
+          <dt>Primary actions</dt><dd>Rebook · Charge · Message</dd>
+          <dt>Secondary actions</dt><dd>Edit · Add note · Export/delete (POPIA)</dd>
+          <dt>Navigates from</dt><dd>Queue, Money, Search</dd>
+          <dt>Navigates to</dt><dd>Booking · Charge · Messages</dd>
+        </dl>
+        <div class="sa"><b>SA context:</b> minimal fields (a cell number is enough to start); consent captured the first time, surfaced on the card.</div>
+      </div>
+
+      <p><strong>Also specified:</strong> Money (daily takings by method, outstanding accounts, payouts) · Reports (busiest times, top services, no-shows, repeat rate) · Messages (WhatsApp) · Settings (outlet profile &amp; hours, services &amp; prices, public-page link &amp; QR, payment methods, load-shedding schedule, POPIA) · Onboarding · Login.</p>
+    </section>
+
+    <section id="journey-cust">
+      <h2>5 · Customer journey — start to finish</h2>
+      <p>One continuous path, the same shape for both systems (dental patient or outlet customer):</p>
+      <ol>
+        <li><strong>Discover</strong> — taps a WhatsApp link / status / QR → lands on the <em>Booking page</em> (open status, services, prices, wait estimate).</li>
+        <li><strong>Choose</strong> — picks a service and either a time slot or "join queue now"; sees the estimated cost (and medical-aid note for dental).</li>
+        <li><strong>Identify &amp; consent</strong> — enters name + cell, ticks POPIA consent (returning customers are recognised by cell).</li>
+        <li><strong>Confirm</strong> — gets a <em>Booking status</em> screen and a WhatsApp confirmation they can keep, reschedule or cancel from.</li>
+        <li><strong>Reminder</strong> — a WhatsApp reminder the day before / when it's nearly their turn, with one-tap confirm or reschedule.</li>
+        <li><strong>Arrive</strong> — checked in by reception/owner; for queues, watches their <em>position</em> drop in real time.</li>
+        <li><strong>Be seen</strong> — the visit happens; for dental, a treatment plan/quote may be sent on WhatsApp to approve cost.</li>
+        <li><strong>Pay</strong> — pays by their chosen method; medical-aid split handled where relevant; gets a <em>WhatsApp receipt</em>.</li>
+        <li><strong>Follow-up</strong> — a thank-you + rebooking/recall nudge later (6-month dental recall; "time for your next visit" for outlets).</li>
+      </ol>
+      <div class="callout sage"><p style="margin:0"><strong>Design throughline:</strong> the customer never leaves familiar ground — WhatsApp + a light web page — and always knows two things: <em>when</em> (time or queue position) and <em>how much</em> (price up front, receipt after).</p></div>
+    </section>
+
+    <section id="journey-biz">
+      <h2>6 · Business-side journey — start to finish</h2>
+      <p>The operator's day, mapped to screens:</p>
+      <ol>
+        <li><strong>Open up</strong> — log in → <em>Dashboard/Today</em>; check load-shedding banner; toggle "accepting walk-ins".</li>
+        <li><strong>Fill the day</strong> — incoming WhatsApp booking requests land in <em>Messages</em>; reception/owner books them into the <em>Diary/Queue</em>.</li>
+        <li><strong>Check people in</strong> — booked arrivals and walk-ins enter the <em>Queue</em>; emergencies (dental) get triaged in.</li>
+        <li><strong>Deliver care</strong> — clinician opens the <em>Clinical visit</em> / owner serves the customer; captures services.</li>
+        <li><strong>Get paid</strong> — <em>Payment/Charge</em> screen: medical-aid split + patient portion (dental) or straight charge (outlet); send receipt.</li>
+        <li><strong>Submit &amp; track claims</strong> (dental) — claim submitted from the invoice; status tracked on the <em>Payments</em> list.</li>
+        <li><strong>Stay in touch</strong> — reminders and recalls go out over WhatsApp, mostly automated, with templates.</li>
+        <li><strong>Close the day</strong> — reconcile takings by method on <em>Money</em>; glance at <em>Reports</em> for utilisation, no-shows, revenue.</li>
+        <li><strong>Through load-shedding</strong> — UI drops to offline mode: still books, still takes cash/EFT, queues syncs and WhatsApp until power/data returns.</li>
+      </ol>
+    </section>
+
+    <section id="review1">
+      <h2>7 · Review Agent 1 — pain-point coverage</h2>
+      <p>Checks each researched pain point against a concrete screen, field, button or flow. Findings:</p>
+      <table>
+        <tr><th>Pain point</th><th>Covered?</th><th>Concern raised</th></tr>
+        <tr><td>No-shows leaving chairs idle</td><td><span class="pill fix">Yes</span></td><td>Reminders exist, but there's no <em>visible no-show rate</em> or one-tap "fill this gap" when a slot opens. Add gap-fill prompt + waitlist.</td></tr>
+        <tr><td>Bill shock / medical-aid confusion</td><td><span class="pill fix">Partly</span></td><td>Cost shown at booking, but the <em>patient-portion vs aid-covered</em> split needs to be explicit pre-visit, not just on the invoice.</td></tr>
+        <tr><td>Card machine down in load-shedding</td><td><span class="pill fix">Yes</span></td><td>Good — but make the cash/EFT fallback a <em>prompt</em>, not a thing reception must remember.</td></tr>
+        <tr><td>Reception drowning in WhatsApp</td><td><span class="pill fix">Yes</span></td><td>Inbox + templates cover it; add <em>book-from-chat</em> so they don't context-switch to the diary.</td></tr>
+        <tr><td>Owner doing admin while serving</td><td><span class="pill fix">Partly</span></td><td>Queue is good; add walk-in capture in <em>two taps max</em> and a public-page toggle so customers self-serve.</td></tr>
+        <tr><td>Lost recalls / repeat revenue</td><td><span class="pill fix">Partly</span></td><td>Recall scheduling exists; needs a <em>recall list/dashboard</em> showing who's due and a bulk WhatsApp nudge.</td></tr>
+        <tr><td>POPIA consent &amp; data rights</td><td><span class="pill fix">Yes</span></td><td>Consent tab + export/delete present. Add a visible "who viewed this record" line for audit comfort.</td></tr>
+        <tr><td>Informal record-keeping (notebook)</td><td><span class="pill fix">Yes</span></td><td>Customer cards replace it; ensure a cell number alone is enough to create one (no friction).</td></tr>
+      </table>
+    </section>
+
+    <section id="review2">
+      <h2>8 · Review Agent 2 — journey integrity</h2>
+      <p>Walks the customer and business journeys end-to-end looking for broken or missing steps.</p>
+      <ul>
+        <li><strong>Reschedule loop unclear.</strong> Customer can reschedule from WhatsApp, but the journey didn't show <em>where</em> the new time is picked — needs to reopen the booking page pre-filled, not a free-text chat.</li>
+        <li><strong>Queue arrival gap.</strong> "Watches their position drop" — but how do they know it's nearly their turn? Add an explicit "<em>you're next</em>" WhatsApp nudge.</li>
+        <li><strong>Walk-in with no booking.</strong> Business journey assumes check-in from a booking; needs an explicit "<em>add walk-in who never booked</em>" entry on Queue (already in plan — make it prominent).</li>
+        <li><strong>Offline → online handover.</strong> Journey says syncs flush on reconnect; the UI must <em>show</em> what's pending and confirm when it's synced, or staff won't trust it.</li>
+        <li><strong>First-time vs returning.</strong> Returning customers recognised by cell — but the screens didn't show the "welcome back, is this still you?" confirmation. Add it to avoid duplicate records.</li>
+        <li><strong>Dental cost approval.</strong> Treatment-plan-as-quote is great, but the journey needs a clear "<em>customer approved / declined</em>" state feeding back to the diary and invoice.</li>
+      </ul>
+    </section>
+
+    <section id="revised">
+      <h2>9 · Revised screen designs — concerns addressed</h2>
+      <p>Every concern above is resolved by the following additions/changes (folded into the plans and the UI kits):</p>
+      <div class="grid2">
+        <div class="callout">
+          <h4>Added screens / modules</h4>
+          <ul>
+            <li><strong>Recalls &amp; Waitlist</strong> (dental) — who's due for a 6-month recall and who's waiting for a sooner slot; bulk WhatsApp nudge; <strong>"fill this gap"</strong> when a cancellation frees a chair.</li>
+            <li><strong>Cost estimate breakdown</strong> on the booking + treatment-plan screens — explicit <em>aid-covered vs you-pay</em> split before the visit.</li>
+            <li><strong>Sync / Offline tray</strong> — a persistent control showing pending items and confirming "all synced".</li>
+            <li><strong>"You're next" nudge</strong> in queue logic and the customer status screen.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h4>Changed behaviours</h4>
+          <ul>
+            <li><strong>Book-from-chat</strong> — booking form opens inside the WhatsApp inbox; no diary context-switch.</li>
+            <li><strong>Card-down prompt</strong> — load-shedding auto-suggests cash/EFT on the payment screen.</li>
+            <li><strong>Two-tap walk-in</strong> — prominent on Queue/Today; cell number alone creates the customer.</li>
+            <li><strong>Returning-customer confirm</strong> — "Welcome back — still 082…?" prevents duplicates.</li>
+            <li><strong>Reschedule reopens the booking page</strong> pre-filled, not free-text.</li>
+            <li><strong>Quote approve/decline state</strong> flows back to diary + invoice.</li>
+            <li><strong>"Viewed by" audit line</strong> on patient/customer records.</li>
+            <li><strong>No-show rate</strong> surfaced on Dashboard and Reports.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">These revisions are reflected in the component set (StatusPill states incl. walk-in/no-show, PaymentTag for the full method mix, load-shedding Alert) and in the two UI kits.</p>
+    </section>
+
+    <section id="summary">
+      <h2>10 · Final summary — how the screens solve SA pain</h2>
+      <table>
+        <tr><th>SA pain</th><th>Screen-level solution</th></tr>
+        <tr><td>WhatsApp is the real channel</td><td>A first-class WhatsApp inbox, one-tap send on every confirmation/reminder/receipt, book-from-chat, and customer journeys that hand off to the customer's own WhatsApp thread.</td></tr>
+        <tr><td>Walk-in + appointment mixed</td><td>One diary/queue carrying booked, walk-in and emergency streams; two-tap walk-in capture; live queue position for customers.</td></tr>
+        <tr><td>Payment mix &amp; medical aid</td><td>PaymentTag + Payment/Charge screen covering cash, card, EFT, SnapScan and medical-aid splits, with explicit claim status and pre-visit cost clarity.</td></tr>
+        <tr><td>Load-shedding &amp; low connectivity</td><td>Schedule-aware banners, offline mode that still books and takes cash, a sync tray, and a card-down → cash/EFT prompt.</td></tr>
+        <tr><td>POPIA</td><td>Consent capture at intake, visible data-use copy, "viewed by" audit, and one-click export/delete on every record.</td></tr>
+        <tr><td>No-shows &amp; lost recurring revenue</td><td>Reminders, recall/waitlist module, gap-fill prompts, and no-show rate on the dashboard.</td></tr>
+        <tr><td>Owner overloaded with admin</td><td>Phone-first queue, public self-serve booking page, automated reminders, and instant WhatsApp receipts that retire the notebook and cash tin.</td></tr>
+      </table>
+      <div class="callout warm" style="margin-top:18px">
+        <p style="margin:0"><strong>In one line:</strong> SoloCare designs for the South African reality — WhatsApp, walk-ins, a messy payment mix, POPIA and load-shedding — so reception, practitioners, owners and customers each get screens that match how the day actually goes.</p>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

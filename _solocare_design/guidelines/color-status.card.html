@@ -1,0 +1,16 @@
+<!-- @dsCard group="Colors" viewport="700x170" name="Status & semantic" subtitle="Success, warning, danger, info + soft fills" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><link rel="stylesheet" href="../styles.css"/>
+<style>
+ body{margin:0;font-family:var(--font-sans)}
+ .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px}
+ .cell{border-radius:12px;overflow:hidden;border:1px solid var(--border-subtle)}
+ .solid{height:54px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+ .soft{height:38px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px}
+</style></head><body>
+<div class="grid">
+ <div class="cell"><div class="solid" style="background:var(--success)">Success</div><div class="soft" style="background:var(--success-soft);color:var(--success-text)">confirmed</div></div>
+ <div class="cell"><div class="solid" style="background:var(--warning)">Warning</div><div class="soft" style="background:var(--warning-soft);color:var(--warning-text)">load-shedding</div></div>
+ <div class="cell"><div class="solid" style="background:var(--danger)">Danger</div><div class="soft" style="background:var(--danger-soft);color:var(--danger-text)">overdue</div></div>
+ <div class="cell"><div class="solid" style="background:var(--info)">Info</div><div class="soft" style="background:var(--info-soft);color:var(--info-text)">reminder</div></div>
+</div>
+</body></html>

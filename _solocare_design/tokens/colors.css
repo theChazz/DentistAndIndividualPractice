@@ -1,0 +1,98 @@
+/* SoloCare — Color tokens
+ * Warm & human: terracotta "Clay" primary, calm "Sage" accent, warm "Sand" neutrals.
+ * Base scales first, then semantic aliases. Always prefer the semantic aliases in UI.
+ */
+:root {
+  /* ---- Clay (primary / brand) ---- */
+  --clay-50:  #FCF1ED;
+  --clay-100: #F9DED4;
+  --clay-200: #F2BCA9;
+  --clay-300: #E99880;
+  --clay-400: #E07458;
+  --clay-500: #D9583B; /* brand primary */
+  --clay-600: #C0432A;
+  --clay-700: #9C3420;
+  --clay-800: #79291A;
+  --clay-900: #5A2014;
+
+  /* ---- Sage (secondary / accent — health, trust) ---- */
+  --sage-50:  #ECF5F2;
+  --sage-100: #D3E8E1;
+  --sage-200: #A8D2C5;
+  --sage-300: #76B7A5;
+  --sage-400: #4D9A87;
+  --sage-500: #2F8170; /* accent */
+  --sage-600: #25685A;
+  --sage-700: #1E5247;
+  --sage-800: #173E35;
+  --sage-900: #102B25;
+
+  /* ---- Sand (warm neutrals) ---- */
+  --sand-0:   #FFFFFF;
+  --sand-50:  #FBF8F4;
+  --sand-100: #F5F0E9;
+  --sand-200: #EBE3D8;
+  --sand-300: #DBD1C3;
+  --sand-400: #B9AD9B;
+  --sand-500: #938A7A;
+  --sand-600: #6E665A;
+  --sand-700: #4F483F;
+  --sand-800: #332E28;
+  --sand-900: #1E1A16;
+
+  /* ---- Semantic hues ---- */
+  --green-50:  #E7F4ED;  --green-100: #C6E6D3; --green-500: #2F9E6B; --green-600: #248055; --green-700: #1B6242;
+  --amber-50:  #FCF2E0;  --amber-100: #F8E1B8; --amber-500: #E2992F; --amber-600: #BF7C1C; --amber-700: #966012;
+  --red-50:    #FBEAEC;  --red-100:   #F4C9CF; --red-500:   #C5384A; --red-600:   #A52A3A; --red-700:   #82202D;
+  --blue-50:   #EAF1FB;  --blue-100:  #CBDDF5; --blue-500:  #3B7DD8; --blue-600:  #2C63B3; --blue-700:  #214C8A;
+
+  /* ===== Semantic aliases (use these in components) ===== */
+  /* Surfaces */
+  --surface-app:     var(--sand-50);
+  --surface-card:    var(--sand-0);
+  --surface-sunken:  var(--sand-100);
+  --surface-raised:  var(--sand-0);
+  --surface-inverse: var(--sand-900);
+  --surface-hover:   var(--sand-100);
+  --surface-active:  var(--sand-200);
+
+  /* Brand fills — primary is Sage GREEN; Clay (terracotta) is the accent. */
+  --brand:           var(--sage-500);
+  --brand-hover:     var(--sage-600);
+  --brand-active:    var(--sage-700);
+  --brand-soft:      var(--sage-50);
+  --brand-soft-text: var(--sage-700);
+  --accent:          var(--clay-500);
+  --accent-hover:    var(--clay-600);
+  --accent-soft:     var(--clay-50);
+  --accent-soft-text:var(--clay-700);
+
+  /* Text */
+  --text-strong:   var(--sand-900);
+  --text-body:     var(--sand-800);
+  --text-muted:    var(--sand-600);
+  --text-subtle:   var(--sand-500);
+  --text-on-brand: #FFFFFF;
+  --text-on-dark:  var(--sand-50);
+  --text-link:     var(--sage-600);
+
+  /* Borders & lines */
+  --border-subtle:  var(--sand-200);
+  --border-default: var(--sand-300);
+  --border-strong:  var(--sand-400);
+  --border-brand:   var(--sage-300);
+  --focus-ring:     var(--sage-400);
+
+  /* Status (used heavily for appointments / payments / load-shedding) */
+  --success:      var(--green-500);  --success-soft: var(--green-50);  --success-text: var(--green-700);
+  --warning:      var(--amber-500);  --warning-soft: var(--amber-50);  --warning-text: var(--amber-700);
+  --danger:       var(--red-500);    --danger-soft:  var(--red-50);    --danger-text:  var(--red-700);
+  --info:         var(--blue-500);   --info-soft:    var(--blue-50);   --info-text:    var(--blue-700);
+
+  /* Domain-specific status accents */
+  --whatsapp:        #25D366;  --whatsapp-soft: #E5F9ED; --whatsapp-text: #0F7A3D;
+  --pay-medical-aid: var(--blue-500);
+  --pay-cash:        var(--green-500);
+  --pay-card:        var(--clay-500);
+  --pay-eft:         var(--sage-500);
+}

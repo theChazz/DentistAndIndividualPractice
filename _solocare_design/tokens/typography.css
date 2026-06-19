@@ -1,0 +1,59 @@
+/* SoloCare — Typography tokens */
+:root {
+  /* Families */
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-sans:    'Hanken Grotesk', system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-mono:    'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Weights */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-extra:    800;
+
+  /* Type scale (px) — UI + display */
+  --text-2xs: 11px;
+  --text-xs:  12px;
+  --text-sm:  13px;
+  --text-md:  15px;  /* base body */
+  --text-lg:  17px;
+  --text-xl:  20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 38px;
+  --text-5xl: 48px;
+  --text-6xl: 60px;
+
+  /* Line heights */
+  --leading-tight:   1.1;
+  --leading-snug:    1.25;
+  --leading-normal:  1.45;
+  --leading-relaxed: 1.6;
+
+  /* Tracking */
+  --tracking-tight:  -0.02em;
+  --tracking-snug:   -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-caps:   0.08em;
+
+  /* Semantic roles */
+  --display-font: var(--font-display);
+  --display-weight: var(--weight-bold);
+  --display-tracking: var(--tracking-tight);
+
+  --heading-font: var(--font-display);
+  --heading-weight: var(--weight-semibold);
+
+  --body-font: var(--font-sans);
+  --body-size: var(--text-md);
+  --body-leading: var(--leading-normal);
+
+  --label-font: var(--font-sans);
+  --label-weight: var(--weight-semibold);
+  --label-size: var(--text-sm);
+
+  --numeric-font: var(--font-mono);
+  --eyebrow-tracking: var(--tracking-caps);
+}

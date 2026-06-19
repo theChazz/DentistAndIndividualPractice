@@ -1,0 +1,36 @@
+<!-- @dsCard group="Components" viewport="700x420" name="Forms — inputs, select, checkbox, switch" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../../styles.css"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:22px;background:var(--surface-app);font-family:var(--font-sans)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;max-width:640px}
+.stack{display:flex;flex-direction:column;gap:14px}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { Input, Select, Checkbox, Switch } = window.SoloCareDesignSystem_9d440b;
+const Phone = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>;
+function App(){return (
+  <div className="grid">
+    <div className="stack">
+      <Input label="Patient name" placeholder="e.g. Thandi Mokoena" required/>
+      <Input label="Cellphone" icon={Phone} hint="WhatsApp reminders go here" defaultValue="082 555 1234"/>
+      <Input label="ID number" error="Must be 13 digits" defaultValue="9001"/>
+    </div>
+    <div className="stack">
+      <Select label="Medical aid scheme">
+        <option>Discovery Health</option><option>Bonitas</option><option>Cash / private</option>
+      </Select>
+      <Input label="Amount due" suffix="ZAR" defaultValue="1 240.00"/>
+      <div style={{display:'flex',flexDirection:'column',gap:12,marginTop:4}}>
+        <Checkbox label="I consent to SoloCare storing my details (POPIA)" defaultChecked/>
+        <Checkbox label="Send WhatsApp reminders" description="A day before each visit"/>
+        <Switch label="Accept walk-ins today" defaultChecked/>
+      </div>
+    </div>
+  </div>
+);
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

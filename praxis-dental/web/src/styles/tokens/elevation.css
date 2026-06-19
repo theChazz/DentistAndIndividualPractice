@@ -1,0 +1,42 @@
+/* SoloCare — Radii, shadows & borders.
+ * Soft, warm, generous corners. Shadows are warm-tinted (brown), never gray/blue.
+ */
+:root {
+  /* Radii */
+  --radius-xs:  4px;
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+
+  /* Borders */
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+
+  /* Warm-tinted shadow base (brown, not gray) */
+  --shadow-color: 28 22 14;  /* rgb of sand-900-ish, used with /alpha */
+  --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06), 0 2px 6px rgb(var(--shadow-color) / 0.05);
+  --shadow-md: 0 2px 4px rgb(var(--shadow-color) / 0.05), 0 6px 16px rgb(var(--shadow-color) / 0.08);
+  --shadow-lg: 0 4px 10px rgb(var(--shadow-color) / 0.06), 0 16px 32px rgb(var(--shadow-color) / 0.10);
+  --shadow-xl: 0 8px 24px rgb(var(--shadow-color) / 0.10), 0 28px 56px rgb(var(--shadow-color) / 0.14);
+  --shadow-focus: 0 0 0 3px rgb(217 88 59 / 0.28);   /* clay focus ring */
+  --shadow-focus-accent: 0 0 0 3px rgb(47 129 112 / 0.26);
+  --shadow-inner: inset 0 1px 2px rgb(var(--shadow-color) / 0.06);
+
+  /* Card recipe */
+  --card-radius: var(--radius-lg);
+  --card-border: var(--border-width) solid var(--border-subtle);
+  --card-shadow: var(--shadow-sm);
+  --card-pad: var(--space-8);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  --dur-fast: 120ms; /* @kind other */
+  --dur-base: 200ms; /* @kind other */
+  --dur-slow: 320ms; /* @kind other */
+}

@@ -1,0 +1,6 @@
+@PraxisDental.Api_HostAddress = http://localhost:5037
+
+GET {{PraxisDental.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

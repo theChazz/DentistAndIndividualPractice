@@ -1,0 +1,154 @@
+/* SoloCare webfonts — must precede all other rules (CSS @import ordering).
+   Bricolage Grotesque (display) · Hanken Grotesk (UI/body) · DM Mono (numbers). */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================================================
+   Praxis Dental — SoloCare design system
+   The teal clinical theme has been replaced by the SoloCare brand:
+   Clay (terracotta) primary, Sage accent, warm Sand neutrals.
+
+   SoloCare design tokens (CSS custom properties + semantic aliases) are
+   imported first; the Tailwind @theme below maps the existing utility
+   palette names onto SoloCare scales so every page re-skins warm.
+   ========================================================================= */
+
+/* SoloCare tokens — fonts (Bricolage Grotesque / Hanken Grotesk / DM Mono),
+   colours, type, spacing, elevation, base resets. */
+@import "./styles/tokens/fonts.css";
+@import "./styles/tokens/colors.css";
+@import "./styles/tokens/typography.css";
+@import "./styles/tokens/spacing.css";
+@import "./styles/tokens/elevation.css";
+@import "./styles/tokens/base.css";
+
+@theme {
+  /* ---------------------------------------------------------------------
+     Brand / primary — remapped from teal to SoloCare "Clay" (terracotta).
+     The utility names stay `teal-*` so existing markup keeps compiling,
+     but the values are now Clay. New code should prefer the SoloCare
+     semantic CSS variables (var(--brand), var(--surface-card), …).
+     --------------------------------------------------------------------- */
+  --color-teal-50: #ecf5f2;
+  --color-teal-100: #d3e8e1;
+  --color-teal-200: #a8d2c5;
+  --color-teal-300: #76b7a5;
+  --color-teal-400: #4d9a87;
+  --color-teal-500: #2f8170; /* sage-500 — primary (green) */
+  --color-teal-600: #25685a; /* primary fill */
+  --color-teal-700: #1e5247;
+  --color-teal-800: #173e35;
+  --color-teal-900: #102b25;
+
+  /* Neutrals — warm "Sand" (never blue-grey). */
+  --color-ink-50: #fbf8f4;
+  --color-ink-100: #f5f0e9;
+  --color-ink-200: #ebe3d8;
+  --color-ink-300: #dbd1c3;
+  --color-ink-400: #b9ad9b;
+  --color-ink-500: #938a7a;
+  --color-ink-600: #6e665a;
+  --color-ink-700: #4f483f;
+  --color-ink-800: #332e28;
+  --color-ink-900: #1e1a16;
+
+  /* Amber / warning + load-shedding. */
+  --color-amber-50: #fcf2e0;
+  --color-amber-100: #f8e1b8;
+  --color-amber-200: #f0cf8c;
+  --color-amber-500: #e2992f;
+  --color-amber-600: #bf7c1c;
+  --color-amber-700: #966012;
+
+  /* Emerald / success → SoloCare green. */
+  --color-emerald-50: #e7f4ed;
+  --color-emerald-100: #c6e6d3;
+  --color-emerald-500: #2f9e6b;
+  --color-emerald-600: #248055;
+
+  /* Rose / danger → SoloCare red. */
+  --color-rose-50: #fbeaec;
+  --color-rose-100: #f4c9cf;
+  --color-rose-500: #c5384a;
+  --color-rose-600: #a52a3a;
+
+  /* Violet — repurposed to SoloCare Clay (accent / terracotta pop). */
+  --color-violet-50: #fcf1ed;
+  --color-violet-100: #f9ded4;
+  --color-violet-500: #d9583b;
+  --color-violet-600: #c0432a;
+
+  /* Sky / info → SoloCare blue. */
+  --color-sky-50: #eaf1fb;
+  --color-sky-100: #cbddf5;
+  --color-sky-500: #3b7dd8;
+  --color-sky-600: #2c63b3;
+
+  --font-sans: "Hanken Grotesk", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --radius-xl: 14px; /* SoloCare --radius-lg */
+  --radius-2xl: 20px; /* SoloCare --radius-xl */
+
+  /* Warm-tinted shadows (brown base, never grey/blue). */
+  --shadow-card: 0 1px 2px rgb(28 22 14 / 0.06), 0 6px 16px rgb(28 22 14 / 0.08);
+  --shadow-soft: 0 1px 2px rgb(28 22 14 / 0.06);
+  --shadow-pop: 0 8px 24px rgb(28 22 14 / 0.1), 0 28px 56px rgb(28 22 14 / 0.14);
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-app); /* cream sand */
+  color: var(--text-body);
+}
+
+/* Subtle custom scrollbars inside scroll panels. */
+.praxis-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+.praxis-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.praxis-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 999px;
+}
+.praxis-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes praxis-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: praxis-fade-up 0.35s ease both;
+}
+
+@keyframes sc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

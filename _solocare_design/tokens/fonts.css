@@ -1,0 +1,8 @@
+/* SoloCare — Webfonts
+ * Display: Bricolage Grotesque (warm, characterful headings)
+ * UI/Body: Hanken Grotesk (clean humanist sans)
+ * Mono:    DM Mono (invoice IDs, amounts, codes)
+ * NOTE: These are Google-Fonts–hosted. There is no original brand font
+ * (the source repo was empty), so these are the chosen brand faces, CDN-loaded.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
